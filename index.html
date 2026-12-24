@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kazutype</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f9ff;--card:#fff;--ink:#0f2447;--muted:#4b6087;--line:#d7e3f7;--accent:#1b5ed6;--on-accent:#fff;--sun:#b9d4ff;--display:'Young Serif',Georgia,serif;--body:'Figtree',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+
+@keyframes masuk-samping{
+  from{opacity:0;transform:translateX(20px)}
+  to{opacity:1;transform:translateX(0)}
+}
+.masuk-samping{animation:masuk-samping .28s ease-out both}
+@media (prefers-reduced-motion:reduce){.masuk-samping{animation:none!important}}
+
+header.wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px;position:relative;z-index:2}
+.brand{font:400 1.35rem var(--display);text-decoration:none;cursor:pointer;background:none;border:0;padding:0;color:inherit}
+.kursor{display:inline-block;width:3px;height:1em;margin-left:3px;vertical-align:-.12em;background:var(--accent);animation:kedip 1s step-end 6}
+@keyframes kedip{50%{opacity:0}}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav button{border:0;background:none;padding:0;font:500 1rem var(--body);color:inherit;cursor:pointer}
+nav button:hover,nav button[aria-current="page"]{color:var(--accent)}
+
+main{position:relative;z-index:1}
+.btn-back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;margin-bottom:14px;font:500 .95rem var(--body);color:var(--muted);cursor:pointer;transition:color .2s ease,transform .2s ease}
+.btn-back:hover{color:var(--accent);transform:translateX(-3px)}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:44px;padding-bottom:84px}
+.hero h1{font-size:clamp(2.3rem,5.5vw,3.8rem);margin-bottom:20px}
+mark{background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 85%/100% .28em;color:inherit}
+.lead{color:var(--muted);max-width:44ch;margin-bottom:32px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;border:2px solid var(--accent);border-radius:999px;padding:11px 24px;font:700 1rem var(--body);text-decoration:none;cursor:pointer;background:var(--accent);color:var(--on-accent);transition:transform .2s ease,background-color .2s ease,color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover{background:var(--accent);color:var(--on-accent)}
+
+.preview-card{background:var(--card);border:1px solid var(--line);border-radius:6px 28px 6px 6px;padding:26px 24px;box-shadow:0 18px 40px -28px rgba(27,94,214,.45)}
+.preview-card h2{font-size:1.25rem;margin-bottom:14px}
+.highlights{list-style:none;margin:0;padding:0}
+.highlights li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.96rem}
+.highlights li:last-child{border-bottom:0}
+.highlights span{color:var(--muted)}
+.highlights strong{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent)}
+.preview-note{margin-top:14px;font-size:.88rem;color:var(--muted)}
+
+.block{padding:28px 0 64px}
+.sub{color:var(--muted);margin-bottom:24px}
+.menu{list-style:none;margin:0;padding:0}
+.menu li{display:grid;grid-template-columns:1fr auto auto;gap:8px 24px;align-items:center;padding:20px 12px;margin:0 -12px;border-bottom:1px solid var(--line);border-radius:10px}
+.menu li:hover{background:rgba(27,94,214,.04)}
+.menu h3{font-size:1.25rem}.menu p{color:var(--muted)}
+.tag{font:700 .75rem var(--body);background:var(--sun);color:var(--ink);padding:2px 8px;border-radius:999px;margin-left:8px}
+.price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.menu .btn{padding:7px 18px}
+
+.page{padding:28px 0 64px;max-width:600px}
+.letter{background:var(--card);border:1px solid var(--line);border-radius:6px 28px 6px 6px;padding:28px 24px;box-shadow:0 18px 40px -28px rgba(27,94,214,.45)}
+.letter h2{font-size:1.35rem;margin-bottom:12px}
+.field{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:7px 0}
+.field label{flex:0 0 8.5em;color:var(--muted)}
+.field input,.field select,.field textarea{flex:1 1 180px;min-width:0;border:0;border-bottom:2px solid var(--line);background:transparent;color:var(--ink);font:500 1rem var(--body);padding:4px 0}
+.field textarea{resize:vertical;min-height:72px}
+.est{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:.92rem;display:flex;justify-content:space-between;gap:12px}
+.est strong{color:var(--accent);font-variant-numeric:tabular-nums}
+.note{font-size:.88rem;color:var(--muted);margin-top:12px;overflow-wrap:anywhere;white-space:pre-line}
+
+.preview-box{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.preview-box label{display:block;font-size:.85rem;font-weight:500;color:var(--muted);margin-bottom:6px}
+.preview-box textarea{width:100%;min-height:115px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:400 .92rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+
+footer.wrap{padding:32px 20px 40px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:32px;padding-top:24px}}
+@media(max-width:600px){.menu li{grid-template-columns:1fr auto}.menu li>div{grid-column:1/-1}.menu .btn{justify-self:end}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <button class="brand" type="button" data-nav="beranda">Kazutype<span class="kursor" aria-hidden="true"></span></button>
+  <nav aria-label="Menu">
+    <button type="button" data-nav="beranda" aria-current="page">Beranda</button>
+    <button type="button" data-nav="jasa">Jasa</button>
+    <button type="button" data-nav="pesan">Pesan</button>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero" id="view-beranda">
+    <div>
+      <h1>Rasanya sudah ada. <mark>Kata-katanya</mark> kami bantu tuliskan.</h1>
+      <p class="lead">Kazutype menulis puisi custom, menjadi ghostwriter, dan mengerjakan jasa tulis lain sesuai ceritamu.</p>
+      <div class="actions">
+        <button class="btn" type="button" data-nav="pesan">Tulis pesanan</button>
+        <button class="btn ghost" type="button" data-nav="jasa">Lihat jasa</button>
+      </div>
+    </div>
+
+    <aside class="preview-card" aria-label="Ringkasan layanan">
+      <h2>Ringkasan layanan</h2>
+      <ul class="highlights">
+        <li><span>Puisi custom</span><strong>Rp 20.000</strong></li>
+        <li><span>Ghostwriting</span><strong>Rp 10.000 / paragraf</strong></li>
+        <li><span>Surat dan ucapan</span><strong>Rp 10.000</strong></li>
+        <li><span>Naskah pidato</span><strong>Rp 15.000</strong></li>
+        <li><span>Tulisan lain</span><strong>Menyesuaikan</strong></li>
+      </ul>
+      <p class="preview-note">Pilih jasa lalu lanjut ngobrol di WhatsApp untuk sepakati gaya dan tenggat.</p>
+    </aside>
+  </section>
+
+  <section class="wrap block" id="view-jasa" hidden>
+    <button class="btn-back" type="button" data-back>← Kembali</button>
+    <h1>Jasa tulis</h1>
+    <p class="sub">Klik Pilih untuk pindah ke surat pesanan dengan jasa yang sudah kepilih.</p>
+    <ul class="menu">
+      <li><div><h3>Puisi custom</h3><p>Puisi dari ceritamu, untuk orang atau momen tertentu.</p></div><span class="price">Rp 20.000</span><button class="btn ghost" type="button" data-pilih="Puisi custom">Pilih</button></li>
+      <li><div><h3>Ghostwriting</h3><p>Kamu punya ide, kami susun jadi tulisan atas namamu.</p></div><span class="price">Rp 10.000 / paragraf</span><button class="btn ghost" type="button" data-pilih="Ghostwriting">Pilih</button></li>
+      <li><div><h3>Surat dan ucapan<span class="tag">contoh</span></h3><p>Surat pribadi, kartu ucapan, atau pesan yang sulit dimulai.</p></div><span class="price">Rp 10.000</span><button class="btn ghost" type="button" data-pilih="Surat dan ucapan">Pilih</button></li>
+      <li><div><h3>Naskah pidato<span class="tag">contoh</span></h3><p>Sambutan acara keluarga, pernikahan, atau perpisahan.</p></div><span class="price">Rp 15.000</span><button class="btn ghost" type="button" data-pilih="Naskah pidato">Pilih</button></li>
+      <li><div><h3>Tulisan lain</h3><p>Butuh yang belum ada di sini? Ceritakan saja.</p></div><span class="price">Menyesuaikan</span><button class="btn ghost" type="button" data-pilih="Tulisan lain">Pilih</button></li>
+    </ul>
+  </section>
+
+  <section class="wrap page" id="view-pesan" hidden>
+    <button class="btn-back" type="button" data-back>← Kembali</button>
+    <h1>Surat pesanan</h1>
+    <p class="sub">Lengkapi detail di bawah, lalu kirim langsung ke WhatsApp Kazutype.</p>
+    <form class="letter" id="pesan">
+      <h2>Halo Kazutype,</h2>
+      <div class="field">
+        <label for="jasa-pilih">aku mau pesan</label>
+        <select id="jasa-pilih">
+          <option value="Puisi custom">Puisi custom</option>
+          <option value="Ghostwriting">Ghostwriting</option>
+          <option value="Surat dan ucapan">Surat dan ucapan</option>
+          <option value="Naskah pidato">Naskah pidato</option>
+          <option value="Tulisan lain">Tulisan lain</option>
+        </select>
+      </div>
+      <div class="field" id="baris-jenis-gt" hidden>
+        <label for="jenis-gt">jenis tulisan</label>
+        <select id="jenis-gt">
+          <option>Novel</option><option>Cerpen</option><option>Artikel</option><option>Esai</option><option>Lainnya</option>
+        </select>
+      </div>
+      <div class="field" id="baris-paragraf" hidden>
+        <label for="paragraf">jumlah paragraf</label>
+        <input id="paragraf" type="number" min="1" max="100" value="3">
+      </div>
+      <div class="field" id="baris-untuk">
+        <label for="untuk" id="label-untuk">untuk</label>
+        <input id="untuk" placeholder="ibu, pasangan, sahabat">
+        <select id="untuk-lain" hidden aria-label="Kategori untuk tulisan lain">
+          <option value="Komersil">Komersil</option>
+          <option value="Pribadi">Pribadi</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+        <select id="untuk-pidato" hidden aria-label="Jenis acara naskah pidato">
+          <option value="Sambutan">Sambutan</option>
+          <option value="Pernikahan">Pernikahan</option>
+          <option value="Perpisahan">Perpisahan</option>
+          <option value="Keluarga">Keluarga</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+        <input id="untuk-bebas" hidden placeholder="isi bebas (mis. kampanye, komunitas, ulang tahun)">
+      </div>
+      <div class="field"><label for="cerita" id="label-cerita">konsep</label><textarea id="cerita" placeholder="Ceritakan sedikit konsep atau hal yang ingin kamu sampaikan"></textarea></div>
+      <div class="field"><label for="nama">salam dari</label><input id="nama" placeholder="namamu"></div>
+      <div class="est"><span>Estimasi biaya</span><strong id="estimasi">Rp 20.000</strong></div>
+      <div class="actions">
+        <a class="btn" id="kirim" href="https://wa.me/6282113655539" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+        <button class="btn ghost" type="button" id="salin">Salin pesan</button>
+      </div>
+      <p class="note" id="status" aria-live="polite">Siap dibuka ke WhatsApp Kazutype.</p>
+      <div class="preview-box">
+        <label for="preview-pesan">Preview teks pesanan (tinggal blok &amp; copy jika perlu):</label>
+        <textarea id="preview-pesan" readonly></textarea>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="wrap">Kazutype · Jasa puisi, ghostwriting, dan tulis-menulis</footer>
+
+<script>
+(function () {
+  var NOMOR_WA = "6282113655539";
+  var TARIF_PARAGRAF = 10000;
+  var HARGA_JASA = {
+    "Puisi custom": 20000,
+    "Surat dan ucapan": 10000,
+    "Naskah pidato": 15000,
+    "Tulisan lain": null
+  };
+  var riwayat = ["beranda"];
+
+  function $(id) { return document.getElementById(id); }
+  function formatRp(n) { return "Rp " + Number(n).toLocaleString("id-ID"); }
+
+  function bukaHalaman(nama, catatRiwayat) {
+    if (catatRiwayat !== false && riwayat[riwayat.length - 1] !== nama) {
+      riwayat.push(nama);
+    }
+
+    ["beranda", "jasa", "pesan"].forEach(function (v) {
+      var el = $("view-" + v);
+      if (!el) return;
+      var aktif = v === nama;
+      el.hidden = !aktif;
+      el.classList.remove("masuk-samping");
+      if (aktif) {
+        setTimeout(function () { el.classList.add("masuk-samping"); }, 0);
+      }
+    });
+    document.querySelectorAll("nav button[data-nav]").forEach(function (btn) {
+      if (btn.getAttribute("data-nav") === nama) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function kembali() {
+    if (riwayat.length > 1) {
+      riwayat.pop();
+      bukaHalaman(riwayat[riwayat.length - 1], false);
+    } else {
+      bukaHalaman("beranda", false);
+    }
+  }
+
+  function infoBiaya() {
+    var jasaEl = $("jasa-pilih");
+    var jasa = jasaEl ? jasaEl.value : "Puisi custom";
+    var isGT = jasa === "Ghostwriting";
+    var isLain = jasa === "Tulisan lain";
+    var isPidato = jasa === "Naskah pidato";
+
+    var pilihanLain = $("untuk-lain") ? $("untuk-lain").value : "";
+    var pilihanPidato = $("untuk-pidato") ? $("untuk-pidato").value : "";
+    var pakaiBebas = (isLain && pilihanLain === "Lainnya") || (isPidato && pilihanPidato === "Lainnya");
+
+    if ($("baris-jenis-gt")) $("baris-jenis-gt").hidden = !isGT;
+    if ($("baris-paragraf")) $("baris-paragraf").hidden = !isGT;
+    if ($("baris-untuk")) $("baris-untuk").hidden = isGT;
+    if ($("label-untuk")) $("label-untuk").textContent = isPidato ? "untuk acara" : "untuk";
+    if ($("untuk")) $("untuk").hidden = isLain || isPidato;
+    if ($("untuk-lain")) $("untuk-lain").hidden = !isLain;
+    if ($("untuk-pidato")) $("untuk-pidato").hidden = !isPidato;
+    if ($("untuk-bebas")) $("untuk-bebas").hidden = !pakaiBebas;
+
+    if (isGT) {
+      var raw = $("paragraf") ? parseInt($("paragraf").value, 10) : 1;
+      var jumlah = Math.max(1, isNaN(raw) ? 1 : raw);
+      var total = jumlah * TARIF_PARAGRAF;
+      return {
+        label: formatRp(total) + " (" + jumlah + " paragraf)",
+        teksPesan: "Estimasi: " + formatRp(total) + " (" + jumlah + " paragraf)"
+      };
+    }
+    var tetap = HARGA_JASA[jasa];
+    if (tetap == null) {
+      return { label: "Menyesuaikan", teksPesan: "Estimasi: Menyesuaikan" };
+    }
+    return { label: formatRp(tetap), teksPesan: "Estimasi: " + formatRp(tetap) };
+  }
+
+  function buatPesan() {
+    var jasa = $("jasa-pilih") ? $("jasa-pilih").value : "Puisi custom";
+    var isGT = jasa === "Ghostwriting";
+    var isLain = jasa === "Tulisan lain";
+    var isPidato = jasa === "Naskah pidato";
+    var biaya = infoBiaya();
+
+    var untuk = "";
+    var bebas = $("untuk-bebas") ? $("untuk-bebas").value.trim() : "";
+
+    if (isLain) {
+      var kategoriLain = $("untuk-lain") ? $("untuk-lain").value.trim() : "";
+      untuk = kategoriLain === "Lainnya" ? (bebas || "Lainnya") : kategoriLain;
+    } else if (isPidato) {
+      var acaraPidato = $("untuk-pidato") ? $("untuk-pidato").value.trim() : "";
+      untuk = acaraPidato === "Lainnya" ? (bebas || "Lainnya") : acaraPidato;
+    } else {
+      untuk = $("untuk") ? $("untuk").value.trim() : "";
+    }
+
+    var konsep = $("cerita") ? $("cerita").value.trim() : "";
+    var nama = $("nama") ? $("nama").value.trim() : "";
+    var jenisGT = $("jenis-gt") ? $("jenis-gt").value : "";
+    var labelUntuk = isPidato ? "Untuk acara" : "Untuk";
+
+    return [
+      "Halo Kazutype, aku mau pesan " + jasa + ".",
+      isGT && jenisGT ? "Jenis ghostwriting: " + jenisGT : "",
+      !isGT && untuk ? labelUntuk + ": " + untuk : "",
+      konsep ? "Konsep: " + konsep : "",
+      nama ? "Salam dari: " + nama : "",
+      biaya.teksPesan
+    ].filter(Boolean).join("\n");
+  }
+
+  function perbarui() {
+    var biaya = infoBiaya();
+    var teks = buatPesan();
+    if ($("estimasi")) $("estimasi").textContent = biaya.label;
+    if ($("preview-pesan")) $("preview-pesan").value = teks;
+    if ($("kirim")) $("kirim").href = "https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(teks);
+  }
+
+  function salinPesan() {
+    perbarui();
+    var box = $("preview-pesan");
+    var teks = box ? box.value : buatPesan();
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(teks).then(function () {
+        if ($("status")) $("status").textContent = "Pesan disalin.";
+      }).catch(function () {
+        salinManual(box, teks);
+      });
+      return;
+    }
+    salinManual(box, teks);
+  }
+
+  function salinManual(box, teks) {
+    var ok = false;
+    if (box) {
+      try {
+        box.focus();
+        box.select();
+        ok = document.execCommand("copy");
+      } catch (e) { ok = false; }
+    }
+    if ($("status")) {
+      $("status").textContent = ok
+        ? "Pesan disalin."
+        : "Clipboard diblokir viewer. Salin manual:\n" + teks;
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var target = e.target && e.target.closest ? e.target.closest("[data-nav], [data-pilih], [data-back], #salin, #preview-pesan") : null;
+    if (!target) return;
+
+    if (target.hasAttribute("data-back")) {
+      e.preventDefault();
+      kembali();
+      return;
+    }
+
+    if (target.hasAttribute("data-nav")) {
+      e.preventDefault();
+      bukaHalaman(target.getAttribute("data-nav"));
+      return;
+    }
+
+    if (target.hasAttribute("data-pilih")) {
+      e.preventDefault();
+      if ($("jasa-pilih")) $("jasa-pilih").value = target.getAttribute("data-pilih");
+      perbarui();
+      bukaHalaman("pesan");
+      return;
+    }
+
+    if (target.id === "salin") {
+      e.preventDefault();
+      salinPesan();
+      return;
+    }
+
+    if (target.id === "preview-pesan") {
+      try { target.select(); } catch (err) {}
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    if (e.target && e.target.closest && e.target.closest("#pesan")) perbarui();
+  });
+
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.closest && e.target.closest("#pesan")) perbarui();
+  });
+
+  var form = $("pesan");
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      perbarui();
+    });
+  }
+
+  perbarui();
+})();
+</script>
+</body>
+</html>
+
+<FollowUp label="Mau sekalian tambahin tombol reset form di surat pesanan?" query="Tambahkan tombol reset form di surat pesanan Kazutype agar isian bisa dikosongkan dengan cepat." />
