@@ -48,9 +48,38 @@
       position: relative;
       display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
       padding: clamp(20px, 3.8vw, 52px); min-width: 0;
-      transition: transform 0.6s var(--ease), opacity 0.4s var(--ease);
+      box-shadow: inset 0 0 0 0 rgba(255, 255, 255, 0);
+      transition: transform 0.6s var(--ease), opacity 0.35s var(--ease), filter 0.25s var(--ease), box-shadow 0.25s var(--ease);
     }
-    .gate.is-dragging .panel { transition: none; }
+    .gate.is-dragging .panel { transition: filter 0.18s var(--ease), box-shadow 0.18s var(--ease); }
+
+    .gate:not(.is-dragging) .panel:hover {
+      filter: brightness(1.05) saturate(1.07);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.78), inset 0 0 56px rgba(255, 255, 255, 0.2);
+      z-index: 2;
+    }
+    .gate:not(.is-dragging):has(.panel:hover) .panel:not(:hover) {
+      filter: brightness(0.82) saturate(0.86);
+    }
+
+    .panel.is-picking {
+      filter: brightness(1.07) saturate(1.12);
+      box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 68px rgba(255, 255, 255, 0.28);
+      z-index: 3;
+    }
+    .panel.is-dimmed {
+      filter: brightness(0.75) saturate(0.82);
+    }
+
+    .panel.is-picking .cta,
+    .gate:not(.is-dragging) .panel:hover .cta {
+      transform: translateY(-4px);
+    }
+    .cta {
+      display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.24s var(--ease);
+    }
+
     .syaam {
       background:
         linear-gradient(180deg, rgba(230, 243, 235, 0.56) 0%, rgba(27, 56, 40, 0.42) 100%),
@@ -74,6 +103,12 @@
       display: flex; flex-direction: column; gap: 10px;
       backdrop-filter: blur(8px);
       box-shadow: 0 12px 32px rgba(15, 36, 71, 0.08);
+      transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease);
+    }
+    .panel.is-picking .box,
+    .gate:not(.is-dragging) .panel:hover .box {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(15, 36, 71, 0.14);
     }
     .box-kazu  { background: rgba(220, 233, 255, 0.9); color: var(--kazu-ink);  border: 1px solid var(--kazu-line);  align-self: flex-start; }
     .box-syaam { background: rgba(215, 236, 223, 0.9); color: var(--syaam-ink); border: 1px solid var(--syaam-line); align-self: flex-end; }
@@ -85,7 +120,6 @@
       font-family: var(--serif); font-style: italic; font-size: 13px; opacity: 0.9;
     }
 
-    .cta { display: flex; flex-direction: column; gap: 10px; }
     .syaam .cta { align-self: flex-end; align-items: flex-end; text-align: right; }
     .kazu  .cta { align-self: flex-start; align-items: flex-start; text-align: left; }
     h1 {
@@ -114,6 +148,15 @@
     }
     .gate.is-hidden .gate-hint { opacity: 0; }
 
+    .sfx-toggle {
+      position: fixed; right: 14px; bottom: 14px; z-index: 40;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.86); color: #fff;
+      font-size: 11.5px; font-weight: 700;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+    }
+    .sfx-toggle.is-muted { background: rgba(100, 116, 139, 0.88); }
+
     /* 2 & 3. KANVAS BERSAMBUNG */
     .workspace {
       position: absolute; inset: 0; display: grid; grid-template-columns: 74px 1fr;
@@ -127,653 +170,4 @@
 
     .workspace.theme-kazu {
       --bg: var(--kazu-bg); --card: var(--kazu-card); --ink: var(--kazu-ink);
-      --muted: var(--kazu-muted); --btn: var(--kazu-btn); --line: var(--kazu-line); --rail: var(--kazu-rail);
-    }
-    .workspace.theme-syaam {
-      --bg: var(--syaam-bg); --card: var(--syaam-card); --ink: var(--syaam-ink);
-      --muted: var(--syaam-muted); --btn: var(--syaam-btn); --line: var(--syaam-line); --rail: var(--syaam-rail);
-      grid-template-columns: 1fr 74px;
-    }
-
-    .rail {
-      background: var(--rail); display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      padding: 20px 0; color: var(--ink); cursor: grab; user-select: none; touch-action: none;
-      transition: filter 0.2s var(--ease);
-    }
-    .rail:hover { filter: brightness(0.97); }
-    .workspace.theme-kazu .rail  { order: 1; border-right: 1px solid var(--line); }
-    .workspace.theme-syaam .rail { order: 2; border-left: 1px solid var(--line); }
-    .rail.is-dragging { cursor: grabbing; }
-    .rail__grip { width: 6px; height: 48px; border-radius: 999px; background: currentColor; opacity: .28; }
-    .rail__brand { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--serif); font-size: 13px; letter-spacing: .1em; opacity: 0.85; }
-    .rail__hint { font-size: 10px; font-weight: 800; text-transform: uppercase; text-align: center; line-height: 1.3; padding: 0 4px; opacity: 0.75; }
-
-    .track-viewport { position: relative; overflow: hidden; width: 100%; height: 100%; background: var(--bg); color: var(--ink); }
-    .workspace.theme-kazu .track-viewport {
-      order: 2;
-      background: url("./kazu-bg2.jpg") center / cover no-repeat;
-    }
-    .workspace.theme-syaam .track-viewport {
-      order: 1;
-      background: url("./syaam-bg2.jpg") center / cover no-repeat;
-    }
-
-    .track { display: flex; width: 200%; height: 100%; transition: transform 0.58s var(--ease); }
-    .track.is-order { transform: translateX(-50%); }
-
-    .view-pane {
-      width: 50%; height: 100%;
-      padding: 22px clamp(18px, 3.2vw, 44px) 26px;
-      display: flex; flex-direction: column; gap: 18px; min-width: 0;
-    }
-    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .top-bar > div {
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(6px);
-      padding: 8px 14px;
-      border-radius: 14px;
-    }
-    .btn-soft { background: rgba(255, 255, 255, 0.9); color: var(--ink); border: 1px solid var(--line); padding: 8px 16px; border-radius: 10px; }
-    .pane-title { margin: 0; font-family: var(--serif); font-size: clamp(22px, 2.5vw, 32px); font-weight: 400; letter-spacing: -0.01em; }
-    .pane-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
-
-    .cols { flex: 1; min-height: 0; display: flex; gap: clamp(12px, 1.6vw, 20px); }
-
-    .col-card {
-      flex: 1 1 0; min-width: 0; background: rgba(220, 233, 255, 0.9); border: 1px solid var(--line);
-      border-radius: 28px; padding: clamp(18px, 2.2vw, 26px);
-      display: flex; flex-direction: column; justify-content: space-between;
-      cursor: pointer; overflow: hidden; backdrop-filter: blur(6px);
-      transition: flex 0.52s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.2s var(--ease);
-    }
-    .workspace.theme-syaam .col-card { background: rgba(215, 236, 223, 0.9); }
-    .col-card:not(.is-open):hover {
-      background: rgba(255, 255, 255, 0.86);
-      box-shadow: 0 12px 28px rgba(15, 36, 71, 0.08);
-      transform: translateY(-3px);
-    }
-
-    .col-card__head { display: flex; flex-direction: column; gap: 8px; }
-    .col-card__num { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; opacity: 0.6; }
-    .col-card__name { margin: 0; font-family: var(--serif); font-size: clamp(18px, 1.8vw, 25px); font-weight: 400; line-height: 1.15; }
-    .col-card__tagline { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
-    .col-card__price-pill {
-      display: inline-block; margin-top: 6px; padding: 5px 12px; border-radius: 999px;
-      background: #ffffff; border: 1px solid var(--line); font-size: 12px; font-weight: 700; width: fit-content;
-    }
-
-    .col-card__foot-hint {
-      font-size: 11.5px; font-weight: 700; color: var(--muted);
-      padding-top: 12px; border-top: 1px dashed var(--line);
-      display: flex; align-items: center; justify-content: space-between;
-    }
-
-    .col-card.is-open {
-      flex: 3.6 1 0;
-      background: rgba(255, 255, 255, 0.96);
-      cursor: default;
-      box-shadow: 0 18px 42px rgba(15, 36, 71, 0.1);
-      padding: clamp(24px, 3vw, 38px);
-      overflow-y: auto;
-    }
-    .col-card.is-open .col-card__foot-hint { display: none; }
-    .col-card.is-open .col-card__name { font-size: clamp(24px, 2.8vw, 34px); }
-
-    .cols.has-open .col-card:not(.is-open) {
-      flex: 0.58 1 0;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 8px;
-      opacity: 0.86;
-    }
-    .cols.has-open .col-card:not(.is-open) .col-card__tagline,
-    .cols.has-open .col-card:not(.is-open) .col-card__price-pill,
-    .cols.has-open .col-card:not(.is-open) .col-card__foot-hint { display: none; }
-    .cols.has-open .col-card:not(.is-open) .col-card__head { align-items: center; gap: 12px; }
-    .cols.has-open .col-card:not(.is-open) .col-card__name {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-size: 16px;
-      white-space: nowrap;
-    }
-
-    .col-card__detail {
-      display: none;
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      flex: 1;
-      align-content: space-between;
-    }
-    .col-card.is-open .col-card__detail {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .detail-left { display: flex; flex-direction: column; gap: 14px; }
-    .col-card__desc { margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink); }
-    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .meta-chip {
-      padding: 6px 12px; border-radius: 10px; background: var(--bg);
-      border: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--ink);
-    }
-
-    .detail-right {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .detail-right__title { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-    .detail-list { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.65; color: var(--ink); }
-
-    .col-card__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-    .btn-primary { background: var(--btn); color: #fff; padding: 11px 22px; }
-    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 11px 18px; }
-
-    .order-pane { justify-content: center; align-items: center; }
-    .order-sheet {
-      width: 100%; max-width: 620px; background: rgba(255, 255, 255, 0.96); color: #0f172a;
-      border: 1px solid var(--line); border-radius: 28px;
-      padding: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; gap: 12px;
-      box-shadow: 0 18px 44px rgba(15, 36, 71, 0.12);
-    }
-    .order-sheet .top-bar > div { background: transparent; padding: 0; backdrop-filter: none; }
-    .order-sheet h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 26px; }
-    .order-sub { margin: 0; font-size: 13px; color: #475569; }
-    .field { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 700; }
-    .field input, .field textarea {
-      font: 400 13.5px var(--sans); padding: 10px 13px; border-radius: 12px; border: 1px solid #cbd5e1;
-      background: #fff;
-    }
-    .field input:focus, .field textarea:focus { outline: 2px solid var(--btn); border-color: transparent; }
-    .field--extra { display: none; }
-    .field--extra.is-show { display: flex; }
-    .order-foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 6px; }
-    .btn-wa { background: #16a34a; color: #fff; }
-    .btn-copy { background: #e2e8f0; color: #0f172a; }
-
-    .drag-badge {
-      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.95);
-      padding: 10px 20px; border-radius: 999px; background: rgba(15, 23, 42, 0.88); color: #fff;
-      font-size: 12.5px; font-weight: 700; pointer-events: none; opacity: 0; z-index: 30;
-    }
-    .drag-badge.is-show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-
-    @media (max-width: 820px) {
-      .col-card.is-open .col-card__detail { grid-template-columns: 1fr; gap: 14px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="stage">
-    <main id="gate" class="gate">
-      <section class="panel syaam" id="panelSyaam">
-        <div class="box box-kazu">
-          <p class="tag">01 · Commis Gambar</p>
-          <p class="desc">Studio ilustrasi custom untuk bikin karakter, hadiah, atau konsep di kepalamu jadi karya visual siap simpan.</p>
-          <ul class="list">
-            <li>Chibi &amp; icon · Bust-up &amp; halfbody</li>
-            <li>Fullbody · Couple &amp; custom scene</li>
-          </ul>
-          <p class="quote">“Imajinasimu, kami wujudkan jadi goresan.”</p>
-        </div>
-        <div class="cta">
-          <h1>syaamcommis</h1>
-          <button type="button" data-open="syaamcommis">buka katalog</button>
-        </div>
-      </section>
-
-      <section class="panel kazu" id="panelKazu">
-        <div class="cta">
-          <h1>kazutype</h1>
-          <button type="button" data-open="kazutype">buka katalog</button>
-        </div>
-        <div class="box box-syaam">
-          <p class="tag">02 · Jasa Tulis</p>
-          <p class="desc">Ruang bantu merangkai kata untuk momen penting, pesan pribadi, sampai kebutuhan naskah tanpa pusing mulai dari mana.</p>
-          <ul class="list">
-            <li>Puisi &amp; surat · Ghostwriting</li>
-            <li>Naskah pidato · Copywriting</li>
-          </ul>
-          <p class="quote">“Rasanya sudah ada. Kata-katanya kami bantu tuliskan.”</p>
-        </div>
-      </section>
-
-      <p class="gate-hint">Geser → buka <b>syaamcommis</b> · Geser ← buka <b>kazutype</b></p>
-    </main>
-
-    <section id="workspace" class="workspace theme-kazu" aria-live="polite">
-      <aside class="rail" id="rail" title="Geser ke arah tengah untuk kembali">
-        <span class="rail__brand" id="railBrand">KAZUTYPE</span>
-        <span class="rail__grip" aria-hidden="true"></span>
-        <span class="rail__hint" id="railHint">Drag →<br>balik</span>
-      </aside>
-
-      <div class="track-viewport">
-        <div class="track" id="track">
-          <div class="view-pane">
-            <div class="top-bar">
-              <div>
-                <h2 class="pane-title" id="catalogTitle">Katalog Kazutype</h2>
-                <p class="pane-sub">Pilih salah satu layanan untuk melihat detail &amp; estimasi harga.</p>
-              </div>
-              <button type="button" class="btn-soft" id="btnBackGate">kembali</button>
-            </div>
-            <div class="cols" id="cols"></div>
-          </div>
-
-          <div class="view-pane order-pane">
-            <form class="order-sheet" id="orderForm">
-              <div class="top-bar">
-                <h3 id="orderTitle">Form Pemesanan</h3>
-                <button type="button" class="btn-soft" id="btnBackCatalog">← katalog</button>
-              </div>
-              <p class="order-sub" id="orderMeta">Pilih jasa dulu untuk mengisi detail.</p>
-
-              <label class="field">Nama / Username
-                <input type="text" id="inpNama" required placeholder="Contoh: Raka">
-              </label>
-              <label class="field field--extra" id="extraGhost">Topik / Gaya Tulisan (Ghostwriting)
-                <input type="text" id="inpGhost" placeholder="Contoh: Artikel opini santai, 1.000 kata">
-              </label>
-              <label class="field field--extra" id="extraPidato">Acara &amp; Durasi (Naskah Pidato)
-                <input type="text" id="inpPidato" placeholder="Contoh: Sambutan perpisahan, ±5 menit">
-              </label>
-              <label class="field">Catatan / Referensi
-                <textarea id="inpCatatan" rows="3" placeholder="Deadline, mood, atau detail tambahan..."></textarea>
-              </label>
-              <div class="order-foot">
-                <button type="button" class="btn-copy" id="btnCopyMsg">Salin pesan</button>
-                <button type="submit" class="btn-wa">Kirim ke WhatsApp</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="drag-badge" id="dragBadge">Lepas untuk kembali ke awal</div>
-  </div>
-
-  <script>
-    (function () {
-      var WA_NUMBER = "6281234567890";
-
-      var CATALOGS = {
-        kazutype: {
-          label: "KAZUTYPE",
-          title: "Katalog Kazutype",
-          dragDir: 1,
-          hint: "Drag →<br>balik",
-          items: [
-            {
-              nama: "Puisi & Surat",
-              tagline: "Pesan personal untuk momen spesial.",
-              harga: "Mulai Rp25.000",
-              estimasi: "1–2 hari kerja",
-              revisi: "1x revisi ringan",
-              desc: "Cocok buat ucapan ulang tahun, surat cinta, permintaan maaf, atau puisi personal dengan gaya bahasa yang terasa tulus dan nggak kaku.",
-              dapat: ["Draft teks rapi siap kirim", "Penyesuaian nada (santai, puitis, atau formal)", "Format teks siap salin ke chat / kartu ucapan"]
-            },
-            {
-              nama: "Ghostwriting",
-              tagline: "Artikel, fiksi pendek, skrip, atau thread.",
-              harga: "Mulai Rp75.000",
-              estimasi: "3–5 hari kerja",
-              revisi: "2x revisi",
-              desc: "Penulisan konten panjang maupun pendek atas nama lu. Tinggal kasih ide kasar atau poin utama, kami olah sampai enak dibaca.",
-              dapat: ["Outline singkat sebelum mulai menulis", "Riset ringan sesuai topik yang diminta", "File akhir rapi (.txt / siap copy-paste)"]
-            },
-            {
-              nama: "Naskah Pidato",
-              tagline: "Sambutan, MC, dan pidato acara.",
-              harga: "Mulai Rp60.000",
-              estimasi: "2–4 hari kerja",
-              revisi: "2x revisi",
-              desc: "Naskah terstruktur dengan pembukaan yang menarik, isi yang jelas, dan penutup yang berkesan—nyaman dibacakan sesuai durasi acara.",
-              dapat: ["Pembagian jeda/intonasi baca", "Penyesuaian durasi (mis. 3–7 menit)", "Opsi bahasa formal atau semi-formal"]
-            },
-            {
-              nama: "Caption & Bio",
-              tagline: "Hook singkat untuk sosmed & jualan.",
-              harga: "Mulai Rp20.000",
-              estimasi: "1 hari kerja",
-              revisi: "1x revisi",
-              desc: "Racikan hook, caption promosi, atau bio profil yang ringkas, jelas, dan punya karakter biar audiens langsung nangkep pesan lu.",
-              dapat: ["2 opsi variasi hook pembuka", "CTA (ajakan bertindak) yang natural", "Rekomendasi hashtag relevan (jika perlu)"]
-            }
-          ]
-        },
-        syaamcommis: {
-          label: "SYAAMCOMMIS",
-          title: "Katalog syaamcommis",
-          dragDir: -1,
-          hint: "← Drag<br>balik",
-          items: [
-            {
-              nama: "Chibi & Icon",
-              tagline: "Avatar gemas untuk profil & stiker.",
-              harga: "Mulai Rp35.000",
-              estimasi: "2–4 hari kerja",
-              revisi: "1x revisi sketsa",
-              desc: "Ilustrasi proporsi chibi yang ekspresif dan bersih. Cocok buat foto profil media sosial, stiker, atau hadiah kecil buat teman.",
-              dapat: ["File PNG resolusi tinggi", "Opsi latar transparan atau warna polos", "Update sketsa sebelum tahap warna"]
-            },
-            {
-              nama: "Bust-Up",
-              tagline: "Potret dada ke atas dengan detail rapi.",
-              harga: "Mulai Rp65.000",
-              estimasi: "4–7 hari kerja",
-              revisi: "2x revisi (sketsa & warna)",
-              desc: "Fokus pada ekspresi wajah, detail rambut, dan pencahayaan. Pas buat original character (OC), fanart, atau hadiah personal.",
-              dapat: ["File PNG/JPG kualitas cetak", "Background gradasi / simpel gratis", "Update progres di tahap sketsa"]
-            },
-            {
-              nama: "Halfbody",
-              tagline: "Setengah badan dengan pose dinamis.",
-              harga: "Mulai Rp95.000",
-              estimasi: "5–9 hari kerja",
-              revisi: "2x revisi (sketsa & warna)",
-              desc: "Menampilkan karakter dari pinggang/paha ke atas lengkap dengan gesture tangan dan properti ringan sesuai konsep.",
-              dapat: ["File PNG resolusi tinggi (2000px+)", "Detail outfit & properti ringan", "Opsi background transparan"]
-            },
-            {
-              nama: "Couple & Scene",
-              tagline: "Dua karakter atau adegan khusus.",
-              harga: "Mulai Rp150.000",
-              estimasi: "7–14 hari kerja",
-              revisi: "3x revisi minor",
-              desc: "Ilustrasi spesial dua karakter berinteraksi atau satu adegan utuh dengan suasana latar yang disesuaikan cerita lu.",
-              dapat: ["Komposisi 2 karakter + suasana latar", "File final resolusi tinggi siap cetak", "Diskusi konsep warna & mood"]
-            }
-          ]
-        }
-      };
-
-      var gate = document.getElementById("gate");
-      var panelSyaam = document.getElementById("panelSyaam");
-      var panelKazu = document.getElementById("panelKazu");
-      var workspace = document.getElementById("workspace");
-      var track = document.getElementById("track");
-      var rail = document.getElementById("rail");
-      var railBrand = document.getElementById("railBrand");
-      var railHint = document.getElementById("railHint");
-      var dragBadge = document.getElementById("dragBadge");
-      var cols = document.getElementById("cols");
-      var catalogTitle = document.getElementById("catalogTitle");
-
-      var activeShop = "kazutype";
-      var selectedItem = null;
-      var inOrderPane = false;
-
-      function renderCards(shop) {
-        var cfg = CATALOGS[shop];
-        cols.innerHTML = "";
-        cols.classList.remove("has-open");
-
-        cfg.items.forEach(function (item, idx) {
-          var benefitHtml = item.dapat.map(function (b) {
-            return "<li>" + b + "</li>";
-          }).join("");
-
-          var card = document.createElement("article");
-          card.className = "col-card";
-          card.innerHTML =
-            '<div class="col-card__head">' +
-              '<span class="col-card__num">0' + (idx + 1) + '</span>' +
-              '<h3 class="col-card__name">' + item.nama + '</h3>' +
-              '<p class="col-card__tagline">' + item.tagline + '</p>' +
-              '<span class="col-card__price-pill">' + item.harga + '</span>' +
-            '</div>' +
-            '<div class="col-card__detail">' +
-              '<div class="detail-left">' +
-                '<p class="col-card__desc">' + item.desc + '</p>' +
-                '<div class="meta-row">' +
-                  '<span class="meta-chip">⏱ ' + item.estimasi + '</span>' +
-                  '<span class="meta-chip">↺ ' + item.revisi + '</span>' +
-                '</div>' +
-                '<div class="col-card__actions">' +
-                  '<button type="button" class="btn-primary" data-order="' + idx + '">Pesan jasa ini</button>' +
-                  '<button type="button" class="btn-ghost" data-close-card>Kecilkan</button>' +
-                '</div>' +
-              '</div>' +
-              '<div class="detail-right">' +
-                '<p class="detail-right__title">Yang kamu dapat</p>' +
-                '<ul class="detail-list">' + benefitHtml + '</ul>' +
-              '</div>' +
-            '</div>' +
-            '<div class="col-card__foot-hint"><span>Lihat detail</span><span>→</span></div>';
-
-          card.addEventListener("click", function (e) {
-            var orderBtn = e.target.closest("[data-order]");
-            if (orderBtn) {
-              openOrder(shop, cfg.items[Number(orderBtn.getAttribute("data-order"))]);
-              return;
-            }
-            if (e.target.closest("[data-close-card]")) {
-              card.classList.remove("is-open");
-              cols.classList.remove("has-open");
-              return;
-            }
-            cols.querySelectorAll(".col-card").forEach(function (c) {
-              if (c !== card) c.classList.remove("is-open");
-            });
-            var willOpen = !card.classList.contains("is-open");
-            card.classList.toggle("is-open", willOpen);
-            cols.classList.toggle("has-open", willOpen);
-          });
-
-          cols.appendChild(card);
-        });
-      }
-
-      function clearGateInline() {
-        panelSyaam.style.transform = "";
-        panelSyaam.style.opacity = "";
-        panelKazu.style.transform = "";
-        panelKazu.style.opacity = "";
-      }
-
-      function openWorkspace(shop) {
-        activeShop = shop;
-        inOrderPane = false;
-        track.classList.remove("is-order");
-
-        var cfg = CATALOGS[shop];
-        railBrand.textContent = cfg.label;
-        railHint.innerHTML = cfg.hint;
-        catalogTitle.textContent = cfg.title;
-
-        clearGateInline();
-        workspace.style.transform = "";
-        workspace.style.opacity = "";
-        workspace.className = "workspace " + (shop === "syaamcommis" ? "theme-syaam from-left" : "theme-kazu");
-        renderCards(shop);
-
-        gate.classList.remove("open-kazu", "open-syaam");
-        gate.classList.add(shop === "kazutype" ? "open-kazu" : "open-syaam");
-
-        window.setTimeout(function () {
-          gate.classList.add("is-hidden");
-          workspace.classList.add("is-active");
-        }, 120);
-      }
-
-      function backToGate() {
-        inOrderPane = false;
-        track.classList.remove("is-order");
-        dragBadge.classList.remove("is-show");
-        workspace.classList.remove("is-dragging", "is-active");
-        workspace.style.transform = "";
-        workspace.style.opacity = "";
-        clearGateInline();
-        gate.classList.remove("is-hidden");
-        window.setTimeout(function () {
-          gate.classList.remove("open-kazu", "open-syaam");
-        }, 40);
-      }
-
-      function openOrder(shop, item) {
-        selectedItem = item;
-        inOrderPane = true;
-        document.getElementById("orderTitle").textContent = "Pesan " + item.nama;
-        document.getElementById("orderMeta").textContent = shop + " · " + item.harga + " · " + item.estimasi;
-        var lower = item.nama.toLowerCase();
-        document.getElementById("extraGhost").classList.toggle("is-show", shop === "kazutype" && lower.indexOf("ghost") !== -1);
-        document.getElementById("extraPidato").classList.toggle("is-show", shop === "kazutype" && lower.indexOf("pidato") !== -1);
-        track.classList.add("is-order");
-      }
-
-      var gateDrag = { active: false, startX: 0, dx: 0 };
-      function gateThreshold() { return Math.min(200, Math.max(90, window.innerWidth * 0.16)); }
-
-      gate.addEventListener("pointerdown", function (e) {
-        if (gate.classList.contains("is-hidden") || e.target.closest("button, a, input, textarea")) return;
-        gateDrag.active = true;
-        gateDrag.startX = e.clientX;
-        gateDrag.dx = 0;
-        if (gate.setPointerCapture) gate.setPointerCapture(e.pointerId);
-        gate.classList.add("is-dragging");
-      });
-
-      gate.addEventListener("pointermove", function (e) {
-        if (!gateDrag.active) return;
-        var dx = e.clientX - gateDrag.startX;
-        var maxPull = window.innerWidth * 0.45;
-        var clamped = Math.max(-maxPull, Math.min(maxPull, dx));
-        gateDrag.dx = dx;
-
-        panelSyaam.style.transform = "translateX(" + clamped + "px)";
-        panelKazu.style.transform = "translateX(" + clamped + "px)";
-
-        var ratio = Math.min(1, Math.abs(clamped) / maxPull);
-        if (clamped > 0) {
-          panelSyaam.style.opacity = "1";
-          panelKazu.style.opacity = String(1 - ratio * 0.55);
-          dragBadge.textContent = "Lepas untuk buka syaamcommis";
-        } else if (clamped < 0) {
-          panelKazu.style.opacity = "1";
-          panelSyaam.style.opacity = String(1 - ratio * 0.55);
-          dragBadge.textContent = "Lepas untuk buka kazutype";
-        }
-        dragBadge.classList.toggle("is-show", Math.abs(dx) >= gateThreshold());
-      });
-
-      function endGateDrag() {
-        if (!gateDrag.active) return;
-        var dx = gateDrag.dx;
-        var t = gateThreshold();
-        gateDrag.active = false;
-        gate.classList.remove("is-dragging");
-        dragBadge.classList.remove("is-show");
-
-        if (dx >= t) openWorkspace("syaamcommis");
-        else if (dx <= -t) openWorkspace("kazutype");
-        else clearGateInline();
-      }
-
-      gate.addEventListener("pointerup", endGateDrag);
-      gate.addEventListener("pointercancel", endGateDrag);
-
-      var drag = { active: false, startX: 0, pull: 0 };
-      function threshold() { return Math.min(260, Math.max(110, window.innerWidth * 0.22)); }
-
-      rail.addEventListener("pointerdown", function (e) {
-        if (!workspace.classList.contains("is-active")) return;
-        drag.active = true;
-        drag.startX = e.clientX;
-        drag.pull = 0;
-        if (rail.setPointerCapture) rail.setPointerCapture(e.pointerId);
-        rail.classList.add("is-dragging");
-        workspace.classList.add("is-dragging");
-        dragBadge.textContent = "Lepas untuk kembali ke awal";
-      });
-
-      rail.addEventListener("pointermove", function (e) {
-        if (!drag.active) return;
-        var dir = CATALOGS[activeShop].dragDir;
-        var pull = Math.max(0, (e.clientX - drag.startX) * dir);
-        var clamped = Math.min(pull, window.innerWidth * 0.65);
-        drag.pull = pull;
-        workspace.style.transform = "translateX(" + (clamped * dir) + "px)";
-        workspace.style.opacity = String(Math.max(0.45, 1 - clamped / (window.innerWidth * 1.1)));
-        dragBadge.classList.toggle("is-show", pull >= threshold());
-      });
-
-      function endDrag() {
-        if (!drag.active) return;
-        var dir = CATALOGS[activeShop].dragDir;
-        var shouldBack = drag.pull >= threshold();
-        drag.active = false;
-        rail.classList.remove("is-dragging");
-        workspace.classList.remove("is-dragging");
-        dragBadge.classList.remove("is-show");
-
-        if (shouldBack) {
-          workspace.style.transform = "translateX(" + (dir * 100) + "%)";
-          workspace.style.opacity = "0";
-          window.setTimeout(backToGate, 220);
-        } else {
-          workspace.style.transform = "translateX(0px)";
-          workspace.style.opacity = "1";
-        }
-      }
-
-      rail.addEventListener("pointerup", endDrag);
-      rail.addEventListener("pointercancel", endDrag);
-
-      function buildMessage() {
-        var nama = document.getElementById("inpNama").value.trim() || "-";
-        var ghost = document.getElementById("inpGhost").value.trim();
-        var pidato = document.getElementById("inpPidato").value.trim();
-        var catatan = document.getElementById("inpCatatan").value.trim() || "-";
-        var lines = [
-          "Halo " + activeShop + ", saya mau pesan:",
-          "- Layanan: " + (selectedItem ? selectedItem.nama + " (" + selectedItem.harga + ")" : "-"),
-          "- Nama: " + nama
-        ];
-        if (ghost) lines.push("- Topik/Gaya: " + ghost);
-        if (pidato) lines.push("- Acara/Durasi: " + pidato);
-        lines.push("- Catatan: " + catatan);
-        return lines.join("\n");
-      }
-
-      document.querySelectorAll("[data-open]").forEach(function (btn) {
-        btn.addEventListener("click", function () { openWorkspace(btn.getAttribute("data-open")); });
-      });
-      document.getElementById("btnBackGate").addEventListener("click", backToGate);
-      document.getElementById("btnBackCatalog").addEventListener("click", function () {
-        inOrderPane = false;
-        track.classList.remove("is-order");
-      });
-      document.getElementById("btnCopyMsg").addEventListener("click", function () {
-        var msg = buildMessage();
-        if (navigator.clipboard) navigator.clipboard.writeText(msg);
-        alert("Pesan disalin:\n\n" + msg);
-      });
-      document.getElementById("orderForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(buildMessage());
-        window.open(url, "_blank", "noopener");
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          if (inOrderPane) { inOrderPane = false; track.classList.remove("is-order"); }
-          else if (workspace.classList.contains("is-active")) backToGate();
-        }
-        if (!workspace.classList.contains("is-active")) {
-          if (e.key === "1") openWorkspace("syaamcommis");
-          if (e.key === "2") openWorkspace("kazutype");
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+      --muted: var(--kazu-muted); --btn: var(--kazu-btn
