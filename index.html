@@ -53,12 +53,12 @@
     }
     .gate.is-dragging .panel { transition: filter 0.18s var(--ease), box-shadow 0.18s var(--ease); }
 
-    .gate:not(.is-dragging) .panel.is-hover {
+    .gate:not(.is-dragging) .panel:hover {
       filter: brightness(1.05) saturate(1.07);
       box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.78), inset 0 0 56px rgba(255, 255, 255, 0.2);
       z-index: 2;
     }
-    .gate:not(.is-dragging) .panel.is-hover-dim {
+    .gate:not(.is-dragging):has(.panel:hover) .panel:not(:hover) {
       filter: brightness(0.82) saturate(0.86);
     }
 
@@ -71,13 +71,13 @@
       filter: brightness(0.75) saturate(0.82);
     }
 
+    .panel.is-picking .cta,
+    .gate:not(.is-dragging) .panel:hover .cta {
+      transform: translateY(-4px);
+    }
     .cta {
       display: flex; flex-direction: column; gap: 10px;
       transition: transform 0.24s var(--ease);
-    }
-    .panel.is-picking .cta,
-    .gate:not(.is-dragging) .panel.is-hover .cta {
-      transform: translateY(-4px);
     }
 
     .syaam {
@@ -106,7 +106,7 @@
       transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease);
     }
     .panel.is-picking .box,
-    .gate:not(.is-dragging) .panel.is-hover .box {
+    .gate:not(.is-dragging) .panel:hover .box {
       transform: translateY(-2px);
       box-shadow: 0 16px 38px rgba(15, 36, 71, 0.14);
     }
@@ -147,15 +147,6 @@
       pointer-events: none; white-space: nowrap; z-index: 5;
     }
     .gate.is-hidden .gate-hint { opacity: 0; }
-
-    .sfx-toggle {
-      position: fixed; right: 14px; bottom: 14px; z-index: 40;
-      padding: 6px 12px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.86); color: #fff;
-      font-size: 11.5px; font-weight: 700;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
-    }
-    .sfx-toggle.is-muted { background: rgba(100, 116, 139, 0.88); }
 
     /* 2 & 3. KANVAS BERSAMBUNG */
     .workspace {
@@ -442,7 +433,6 @@
     </section>
 
     <div class="drag-badge" id="dragBadge">Lepas untuk kembali ke awal</div>
-    <button type="button" class="sfx-toggle" id="btnSfxToggle" aria-pressed="true">SFX: ON</button>
   </div>
 
   <script>
@@ -451,11 +441,9 @@
 
       var SFX = (function () {
         var ctx = null;
-        var enabled = true;
         var lastTick = 0;
 
         function getCtx() {
-          if (!enabled) return null;
           try {
             var AC = window.AudioContext || window.webkitAudioContext;
             if (!AC) return null;
@@ -478,63 +466,46 @@
             osc.frequency.setValueAtTime(freq, now);
             if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
 
-            gain.gain.setValueAtTime(0.0005, now);
-            gain.gain.exponentialRampToValueAtTime(vol || 0.14, now + 0.012);
-            gain.gain.exponentialRampToValueAtTime(0.0005, now + dur);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(vol || 0.04, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
             osc.connect(gain);
             gain.connect(c.destination);
             osc.start(now);
-            osc.stop(now + dur + 0.025);
+            osc.stop(now + dur + 0.02);
           } catch (e) {}
         }
 
         return {
-          unlock: function () { getCtx(); },
-          toggle: function () {
-            enabled = !enabled;
-            if (enabled) {
-              getCtx();
-              tone(660, 880, 0.09, "sine", 0.14, 0);
-            }
-            return enabled;
-          },
           tick: function () {
             var t = Date.now();
             if (t - lastTick < 65) return;
             lastTick = t;
-            tone(540, 680, 0.065, "triangle", 0.12);
+            tone(520, 620, 0.055, "triangle", 0.03);
           },
           open: function (shop) {
             if (shop === "syaamcommis") {
-              tone(392, 523, 0.15, "sine", 0.16, 0);
-              tone(523, 659, 0.2, "sine", 0.15, 0.075);
+              tone(392, 523, 0.14, "sine", 0.045, 0);
+              tone(523, 659, 0.18, "sine", 0.04, 0.07);
             } else {
-              tone(440, 587, 0.15, "triangle", 0.15, 0);
-              tone(587, 784, 0.2, "sine", 0.14, 0.075);
+              tone(440, 587, 0.14, "triangle", 0.04, 0);
+              tone(587, 784, 0.18, "sine", 0.035, 0.07);
             }
           },
-          back: function () { tone(540, 300, 0.16, "sine", 0.14); },
+          back: function () {
+            tone(520, 310, 0.14, "sine", 0.035);
+          },
           order: function () {
-            tone(587, 740, 0.12, "triangle", 0.15, 0);
-            tone(740, 880, 0.16, "sine", 0.14, 0.065);
+            tone(587, 740, 0.11, "triangle", 0.04, 0);
+            tone(740, 880, 0.14, "sine", 0.035, 0.06);
           },
           copy: function () {
-            tone(784, 784, 0.08, "sine", 0.14, 0);
-            tone(1046, 1046, 0.1, "sine", 0.13, 0.065);
+            tone(784, 784, 0.07, "sine", 0.035, 0);
+            tone(1046, 1046, 0.09, "sine", 0.03, 0.06);
           }
         };
       })();
-
-      document.addEventListener("pointerdown", function () { SFX.unlock(); }, { passive: true });
-
-      var btnSfxToggle = document.getElementById("btnSfxToggle");
-      btnSfxToggle.addEventListener("click", function () {
-        var on = SFX.toggle();
-        btnSfxToggle.textContent = on ? "SFX: ON" : "SFX: OFF";
-        btnSfxToggle.setAttribute("aria-pressed", String(on));
-        btnSfxToggle.classList.toggle("is-muted", !on);
-      });
 
       var CATALOGS = {
         kazutype: {
@@ -644,26 +615,14 @@
       var inOrderPane = false;
       var pickDir = 0;
 
-      function bindPanelHover(panel, other) {
-        panel.addEventListener("pointerenter", function () {
-          if (gate.classList.contains("is-dragging")) return;
-          panel.classList.add("is-hover");
-          other.classList.add("is-hover-dim");
-        });
-        panel.addEventListener("pointerleave", function () {
-          panel.classList.remove("is-hover", "is-hover-dim");
-          other.classList.remove("is-hover", "is-hover-dim");
-        });
-      }
-      bindPanelHover(panelSyaam, panelKazu);
-      bindPanelHover(panelKazu, panelSyaam);
-
       function setPickingState(dir) {
         panelSyaam.classList.toggle("is-picking", dir === 1);
         panelSyaam.classList.toggle("is-dimmed", dir === -1);
         panelKazu.classList.toggle("is-picking", dir === -1);
         panelKazu.classList.toggle("is-dimmed", dir === 1);
-        if (dir !== 0 && dir !== pickDir) SFX.tick();
+        if (dir !== 0 && dir !== pickDir) {
+          SFX.tick();
+        }
         pickDir = dir;
       }
 
@@ -800,8 +759,6 @@
         gateDrag.startX = e.clientX;
         gateDrag.dx = 0;
         pickDir = 0;
-        panelSyaam.classList.remove("is-hover", "is-hover-dim");
-        panelKazu.classList.remove("is-hover", "is-hover-dim");
         if (gate.setPointerCapture) gate.setPointerCapture(e.pointerId);
         gate.classList.add("is-dragging");
       });
