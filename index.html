@@ -35,7 +35,7 @@
 
     .stage { position: relative; width: 100%; height: 100%; overflow: hidden; }
 
-    /* 1. GERBANG */
+    /* ============ 1. GERBANG (DESKTOP & HP) ============ */
     .gate {
       position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr;
       z-index: 2; cursor: grab; user-select: none; touch-action: pan-y;
@@ -58,27 +58,17 @@
       box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.78), inset 0 0 56px rgba(255, 255, 255, 0.2);
       z-index: 2;
     }
-    .gate:not(.is-dragging) .panel.is-hover-dim {
-      filter: brightness(0.82) saturate(0.86);
-    }
-
+    .gate:not(.is-dragging) .panel.is-hover-dim { filter: brightness(0.82) saturate(0.86); }
     .panel.is-picking {
       filter: brightness(1.07) saturate(1.12);
       box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 68px rgba(255, 255, 255, 0.28);
       z-index: 3;
     }
-    .panel.is-dimmed {
-      filter: brightness(0.75) saturate(0.82);
-    }
+    .panel.is-dimmed { filter: brightness(0.75) saturate(0.82); }
 
-    .cta {
-      display: flex; flex-direction: column; gap: 10px;
-      transition: transform 0.24s var(--ease);
-    }
+    .cta { display: flex; flex-direction: column; gap: 10px; transition: transform 0.24s var(--ease); }
     .panel.is-picking .cta,
-    .gate:not(.is-dragging) .panel.is-hover .cta {
-      transform: translateY(-4px);
-    }
+    .gate:not(.is-dragging) .panel.is-hover .cta { transform: translateY(-4px); }
 
     .syaam {
       background:
@@ -148,7 +138,7 @@
     }
     .gate.is-hidden .gate-hint { opacity: 0; }
 
-    /* 2 & 3. KANVAS BERSAMBUNG */
+    /* ============ 2. WORKSPACE DESKTOP ============ */
     .workspace {
       position: absolute; inset: 0; display: grid; grid-template-columns: 74px 1fr;
       transform: translateX(100%); opacity: 0; visibility: hidden; pointer-events: none;
@@ -213,7 +203,6 @@
 
     .cols { flex: 1; min-height: 0; display: flex; gap: clamp(12px, 1.6vw, 20px); }
 
-    /* Efek tombol gerbang dibawa ke kartu katalog */
     .col-card {
       flex: 1 1 0; min-width: 0; background: rgba(220, 233, 255, 0.9); border: 1px solid var(--line);
       border-radius: 28px; padding: clamp(18px, 2.2vw, 26px);
@@ -242,17 +231,10 @@
         0 6px 14px rgba(15, 36, 71, 0.14);
     }
     .col-card:not(.is-open):hover .col-card__price-pill,
-    .col-card:not(.is-open):hover .col-card__foot-hint {
-      transform: translateY(-2px);
-    }
-    .col-card__price-pill,
-    .col-card__foot-hint {
-      transition: transform 0.2s var(--ease), background 0.2s var(--ease);
-    }
+    .col-card:not(.is-open):hover .col-card__foot-hint { transform: translateY(-2px); }
+    .col-card__price-pill, .col-card__foot-hint { transition: transform 0.2s var(--ease), background 0.2s var(--ease); }
 
-    .cols.is-card-hover .col-card:not(.is-open):not(.is-hover) {
-      filter: brightness(0.9) saturate(0.9);
-    }
+    .cols.is-card-hover .col-card:not(.is-open):not(.is-hover) { filter: brightness(0.9) saturate(0.9); }
 
     .col-card__head { display: flex; flex-direction: column; gap: 8px; }
     .col-card__num { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; opacity: 0.6; }
@@ -270,47 +252,30 @@
     }
 
     .col-card.is-open {
-      flex: 3.6 1 0;
-      background: rgba(255, 255, 255, 0.96);
-      cursor: default;
+      flex: 3.6 1 0; background: rgba(255, 255, 255, 0.96); cursor: default;
       box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9), 0 18px 42px rgba(15, 36, 71, 0.12);
-      padding: clamp(24px, 3vw, 38px);
-      overflow-y: auto;
+      padding: clamp(24px, 3vw, 38px); overflow-y: auto;
     }
     .col-card.is-open .col-card__foot-hint { display: none; }
     .col-card.is-open .col-card__name { font-size: clamp(24px, 2.8vw, 34px); }
 
     .cols.has-open .col-card:not(.is-open) {
-      flex: 0.58 1 0;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 8px;
-      opacity: 0.88;
+      flex: 0.58 1 0; align-items: center; justify-content: center; padding: 16px 8px; opacity: 0.88;
     }
     .cols.has-open .col-card:not(.is-open) .col-card__tagline,
     .cols.has-open .col-card:not(.is-open) .col-card__price-pill,
     .cols.has-open .col-card:not(.is-open) .col-card__foot-hint { display: none; }
     .cols.has-open .col-card:not(.is-open) .col-card__head { align-items: center; gap: 12px; }
     .cols.has-open .col-card:not(.is-open) .col-card__name {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-size: 16px;
-      white-space: nowrap;
+      writing-mode: vertical-rl; transform: rotate(180deg); font-size: 16px; white-space: nowrap;
     }
 
     .col-card__detail {
-      display: none;
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      flex: 1;
-      align-content: space-between;
+      display: none; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line);
+      flex: 1; align-content: space-between;
     }
     .col-card.is-open .col-card__detail {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      align-items: start;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start;
     }
 
     .detail-left { display: flex; flex-direction: column; gap: 14px; }
@@ -322,13 +287,8 @@
     }
 
     .detail-right {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 20px;
+      padding: 18px 20px; display: flex; flex-direction: column; gap: 10px;
     }
     .detail-right__title { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
     .detail-list { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.65; color: var(--ink); }
@@ -366,13 +326,214 @@
     }
     .drag-badge.is-show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
+    /* ============ 3. KATALOG MOBILE (TAB + KOLOM) ============ */
+    .mobile-app { display: none; }
+
     @media (max-width: 820px) {
-      .col-card.is-open .col-card__detail { grid-template-columns: 1fr; gap: 14px; }
+      .gate {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+
+      /* Background khusus HP (gerbang) */
+      .syaam {
+        background:
+          linear-gradient(180deg, rgba(230, 243, 235, 0.42) 0%, rgba(27, 56, 40, 0.56) 100%),
+          url("./syaam-bg-mobile.jpg") center / cover no-repeat;
+      }
+      .kazu {
+        background:
+          linear-gradient(180deg, rgba(231, 240, 255, 0.42) 0%, rgba(15, 36, 71, 0.56) 100%),
+          url("./kazu-bg-mobile.jpg") center / cover no-repeat;
+      }
+
+      .panel {
+        padding: 16px;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+      .box {
+        max-width: none;
+        padding: 14px 16px;
+        border-radius: 18px;
+        gap: 6px;
+      }
+      .list, .quote { display: none; }
+      .desc { font-size: 12.5px; line-height: 1.45; }
+      .syaam .cta, .kazu .cta {
+        align-self: stretch;
+        align-items: center;
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+      h1 { font-size: 26px; }
+      .gate-hint { display: none; }
+
+      .workspace { display: none !important; }
+
+      .mobile-app {
+        --m-bg: var(--syaam-bg);
+        --m-card: rgba(255, 255, 255, 0.94);
+        --m-soft: rgba(215, 236, 223, 0.9);
+        --m-ink: var(--syaam-ink);
+        --m-muted: var(--syaam-muted);
+        --m-btn: var(--syaam-btn);
+        --m-line: var(--syaam-line);
+
+        position: fixed; inset: 0; z-index: 10;
+        display: flex; flex-direction: column;
+        overflow-y: auto;
+        background:
+          linear-gradient(180deg, rgba(230, 243, 235, 0.78) 0%, rgba(230, 243, 235, 0.90) 100%),
+          url("./syaam-bg2-mobile.jpg") center / cover no-repeat;
+        color: var(--m-ink);
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transform: translateY(18px);
+        transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), color 0.45s var(--ease), visibility 0.35s var(--ease);
+      }
+      .mobile-app.is-active {
+        opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0);
+      }
+      .mobile-app.is-kazu {
+        --m-bg: var(--kazu-bg);
+        --m-soft: rgba(220, 233, 255, 0.9);
+        --m-ink: var(--kazu-ink);
+        --m-muted: var(--kazu-muted);
+        --m-btn: var(--kazu-btn);
+        --m-line: var(--kazu-line);
+        background:
+          linear-gradient(180deg, rgba(231, 240, 255, 0.78) 0%, rgba(231, 240, 255, 0.90) 100%),
+          url("./kazu-bg2-mobile.jpg") center / cover no-repeat;
+      }
+
+      .m-header {
+        position: sticky; top: 0; z-index: 20;
+        padding: 14px 16px 12px;
+        background-color: var(--m-bg);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--m-line);
+        transition: background-color 0.45s var(--ease), border-color 0.45s var(--ease);
+      }
+      .m-brand-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        margin-bottom: 10px;
+      }
+      .m-home-btn {
+        padding: 6px 11px; border-radius: 9px;
+        background: rgba(255, 255, 255, 0.85); color: var(--m-ink);
+        border: 1px solid var(--m-line); font-size: 12px; font-weight: 700;
+      }
+      .m-brand {
+        margin: 0; font-family: var(--serif); font-size: 17px; font-weight: 400; letter-spacing: -0.01em;
+      }
+
+      .m-tabs {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+        padding: 4px; border-radius: 14px;
+        background: rgba(255, 255, 255, 0.65);
+        border: 1px solid var(--m-line);
+      }
+      .m-tab {
+        border: 0; border-radius: 10px; padding: 9px 12px;
+        background: transparent; color: var(--m-muted);
+        font: 700 13px var(--sans);
+        box-shadow: none;
+        transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.15s var(--ease);
+      }
+      .m-tab:hover { transform: none; filter: none; }
+      .m-tab:active { transform: scale(0.97); }
+      .m-tab.is-active {
+        background: var(--m-btn); color: #ffffff;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      }
+
+      .m-main {
+        flex: 1; padding: 16px 16px 32px;
+        display: flex; flex-direction: column; gap: 14px;
+      }
+      .m-intro {
+        padding: 15px 16px; border-radius: 18px;
+        background: var(--m-soft); border: 1px solid var(--m-line);
+        backdrop-filter: blur(6px);
+        transition: background-color 0.45s var(--ease), border-color 0.45s var(--ease);
+      }
+      .m-intro-tag {
+        margin: 0 0 4px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--m-muted);
+      }
+      .m-intro-title { margin: 0 0 4px; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+      .m-intro-desc { margin: 0; font-size: 13px; line-height: 1.5; color: var(--m-muted); }
+
+      .m-list { display: flex; flex-direction: column; gap: 12px; }
+      .m-card {
+        background: var(--m-card); border: 1px solid var(--m-line); border-radius: 20px;
+        overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        backdrop-filter: blur(6px);
+      }
+      .m-card-head {
+        width: 100%; border: 0; background: transparent; color: var(--m-ink);
+        padding: 16px; text-align: left;
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+        border-radius: 0; font-weight: 400;
+      }
+      .m-card-head:hover { transform: none; filter: none; }
+      .m-card-head:active { transform: none; }
+      .m-card-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+      .m-card-num { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; color: var(--m-muted); }
+      .m-card-name { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 400; line-height: 1.2; }
+      .m-card-tagline { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--m-muted); }
+      .m-price-pill {
+        flex-shrink: 0; padding: 5px 10px; border-radius: 999px;
+        background: var(--m-bg); border: 1px solid var(--m-line);
+        font-size: 11.5px; font-weight: 700; color: var(--m-ink); white-space: nowrap;
+      }
+
+      .m-card-body {
+        display: none; padding: 0 16px 16px; border-top: 1px dashed var(--m-line);
+        flex-direction: column; gap: 12px;
+      }
+      .m-card.is-open .m-card-body { display: flex; padding-top: 14px; }
+      .m-desc { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--m-ink); }
+      .m-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .m-chip {
+        padding: 5px 10px; border-radius: 8px;
+        background: var(--m-bg); border: 1px solid var(--m-line);
+        font-size: 11.5px; font-weight: 700;
+      }
+      .m-benefit { background: var(--m-soft); border-radius: 14px; padding: 12px 14px; }
+      .m-benefit-title {
+        margin: 0 0 6px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--m-muted);
+      }
+      .m-benefit ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; }
+      .m-order-btn {
+        width: 100%; padding: 12px; border-radius: 12px;
+        background: var(--m-btn); color: #fff; font-weight: 700; font-size: 14px;
+      }
+
+      .m-order-view { display: none; flex-direction: column; gap: 12px; }
+      .m-order-view.is-show { display: flex; }
+      .m-catalog-view.is-hide { display: none; }
+      .m-order-card {
+        background: rgba(255, 255, 255, 0.96); border: 1px solid var(--m-line); border-radius: 20px; padding: 18px 16px;
+        display: flex; flex-direction: column; gap: 12px;
+      }
+      .m-order-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .m-order-title { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+      .m-back-btn {
+        padding: 7px 12px; border-radius: 10px;
+        background: var(--m-bg); color: var(--m-ink);
+        border: 1px solid var(--m-line); font-size: 12.5px; font-weight: 700;
+      }
+      .m-order-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; margin-top: 4px; }
+      .m-order-actions button { padding: 12px; border-radius: 12px; font-size: 13.5px; }
     }
   </style>
 </head>
 <body>
   <div class="stage">
+    <!-- BERANDA GERBANG (DESKTOP & HP) -->
     <main id="gate" class="gate">
       <section class="panel syaam" id="panelSyaam">
         <div class="box box-kazu">
@@ -409,6 +570,7 @@
       <p class="gate-hint">Geser → buka <b>syaamcommis</b> · Geser ← buka <b>kazutype</b></p>
     </main>
 
+    <!-- WORKSPACE DESKTOP -->
     <section id="workspace" class="workspace theme-kazu" aria-live="polite">
       <aside class="rail" id="rail" title="Geser ke arah tengah untuk kembali">
         <span class="rail__brand" id="railBrand">KAZUTYPE</span>
@@ -462,14 +624,69 @@
     <div class="drag-badge" id="dragBadge">Lepas untuk kembali ke awal</div>
   </div>
 
+  <!-- KATALOG MOBILE (TAB + KOLOM HIJAU ↔ BIRU) -->
+  <div class="mobile-app" id="mobileApp">
+    <header class="m-header">
+      <div class="m-brand-row">
+        <button type="button" class="m-home-btn" id="mBtnHome">← awal</button>
+        <p class="m-brand">kazutype × syaamcommis</p>
+      </div>
+      <div class="m-tabs" role="tablist">
+        <button type="button" class="m-tab is-active" data-m-tab="syaamcommis" role="tab">syaamcommis</button>
+        <button type="button" class="m-tab" data-m-tab="kazutype" role="tab">kazutype</button>
+      </div>
+    </header>
+
+    <main class="m-main">
+      <div class="m-catalog-view" id="mCatalogView">
+        <div class="m-intro" id="mIntro">
+          <p class="m-intro-tag" id="mIntroTag">01 · Commis Gambar</p>
+          <h2 class="m-intro-title" id="mIntroTitle">Katalog syaamcommis</h2>
+          <p class="m-intro-desc" id="mIntroDesc">Studio ilustrasi custom untuk bikin karakter, hadiah, atau konsep di kepalamu jadi karya visual siap simpan.</p>
+        </div>
+        <div class="m-list" id="mList" style="margin-top: 12px;"></div>
+      </div>
+
+      <div class="m-order-view" id="mOrderView">
+        <form class="m-order-card" id="mOrderForm">
+          <div class="m-order-top">
+            <h3 class="m-order-title" id="mOrderTitle">Form Pemesanan</h3>
+            <button type="button" class="m-back-btn" id="mBtnBack">← katalog</button>
+          </div>
+          <p class="order-sub" id="mOrderMeta">Pilih jasa dulu untuk mengisi detail.</p>
+
+          <label class="field">Nama / Username
+            <input type="text" id="mInpNama" required placeholder="Contoh: Raka">
+          </label>
+          <label class="field field--extra" id="mExtraGhost">Topik / Gaya Tulisan (Ghostwriting)
+            <input type="text" id="mInpGhost" placeholder="Contoh: Artikel opini santai, 1.000 kata">
+          </label>
+          <label class="field field--extra" id="mExtraPidato">Acara &amp; Durasi (Naskah Pidato)
+            <input type="text" id="mInpPidato" placeholder="Contoh: Sambutan perpisahan, ±5 menit">
+          </label>
+          <label class="field">Catatan / Referensi
+            <textarea id="mInpCatatan" rows="3" placeholder="Deadline, mood, atau detail tambahan..."></textarea>
+          </label>
+          <div class="m-order-actions">
+            <button type="button" class="btn-copy" id="mBtnCopy">Salin pesan</button>
+            <button type="submit" class="btn-wa">Kirim WA</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
   <script>
     (function () {
       var WA_NUMBER = "6281234567890";
+      var isMobile = function () { return window.innerWidth <= 820; };
 
       var CATALOGS = {
         kazutype: {
           label: "KAZUTYPE",
+          tag: "02 · Jasa Tulis",
           title: "Katalog Kazutype",
+          intro: "Ruang bantu merangkai kata untuk momen penting, pesan pribadi, sampai kebutuhan naskah tanpa pusing mulai dari mana.",
           dragDir: 1,
           hint: "Drag →<br>balik",
           items: [
@@ -513,7 +730,9 @@
         },
         syaamcommis: {
           label: "SYAAMCOMMIS",
+          tag: "01 · Commis Gambar",
           title: "Katalog syaamcommis",
+          intro: "Studio ilustrasi custom untuk bikin karakter, hadiah, atau konsep di kepalamu jadi karya visual siap simpan.",
           dragDir: -1,
           hint: "← Drag<br>balik",
           items: [
@@ -569,13 +788,23 @@
       var cols = document.getElementById("cols");
       var catalogTitle = document.getElementById("catalogTitle");
 
+      var mobileApp = document.getElementById("mobileApp");
+      var mIntroTag = document.getElementById("mIntroTag");
+      var mIntroTitle = document.getElementById("mIntroTitle");
+      var mIntroDesc = document.getElementById("mIntroDesc");
+      var mList = document.getElementById("mList");
+      var mCatalogView = document.getElementById("mCatalogView");
+      var mOrderView = document.getElementById("mOrderView");
+
       var activeShop = "kazutype";
       var selectedItem = null;
       var inOrderPane = false;
+      var mActiveShop = "syaamcommis";
+      var mSelectedItem = null;
 
       function bindPanelHover(panel, other) {
         panel.addEventListener("pointerenter", function () {
-          if (gate.classList.contains("is-dragging")) return;
+          if (gate.classList.contains("is-dragging") || isMobile()) return;
           panel.classList.add("is-hover");
           other.classList.add("is-hover-dim");
         });
@@ -600,10 +829,7 @@
         cols.classList.remove("has-open", "is-card-hover");
 
         cfg.items.forEach(function (item, idx) {
-          var benefitHtml = item.dapat.map(function (b) {
-            return "<li>" + b + "</li>";
-          }).join("");
-
+          var benefitHtml = item.dapat.map(function (b) { return "<li>" + b + "</li>"; }).join("");
           var card = document.createElement("article");
           card.className = "col-card";
           card.innerHTML =
@@ -639,9 +865,7 @@
           });
           card.addEventListener("pointerleave", function () {
             card.classList.remove("is-hover");
-            if (!cols.querySelector(".col-card.is-hover")) {
-              cols.classList.remove("is-card-hover");
-            }
+            if (!cols.querySelector(".col-card.is-hover")) cols.classList.remove("is-card-hover");
           });
 
           card.addEventListener("click", function (e) {
@@ -668,6 +892,70 @@
         });
       }
 
+      function renderMobile(shop) {
+        mActiveShop = shop;
+        var cfg = CATALOGS[shop];
+        mobileApp.classList.toggle("is-kazu", shop === "kazutype");
+        mIntroTag.textContent = cfg.tag;
+        mIntroTitle.textContent = cfg.title;
+        mIntroDesc.textContent = cfg.intro;
+
+        document.querySelectorAll("[data-m-tab]").forEach(function (t) {
+          t.classList.toggle("is-active", t.getAttribute("data-m-tab") === shop);
+        });
+
+        mOrderView.classList.remove("is-show");
+        mCatalogView.classList.remove("is-hide");
+        mList.innerHTML = "";
+
+        cfg.items.forEach(function (item, idx) {
+          var benefitHtml = item.dapat.map(function (b) { return "<li>" + b + "</li>"; }).join("");
+          var card = document.createElement("article");
+          card.className = "m-card";
+          card.innerHTML =
+            '<button type="button" class="m-card-head">' +
+              '<div class="m-card-meta">' +
+                '<span class="m-card-num">0' + (idx + 1) + '</span>' +
+                '<h3 class="m-card-name">' + item.nama + '</h3>' +
+                '<p class="m-card-tagline">' + item.tagline + '</p>' +
+              '</div>' +
+              '<span class="m-price-pill">' + item.harga + '</span>' +
+            '</button>' +
+            '<div class="m-card-body">' +
+              '<p class="m-desc">' + item.desc + '</p>' +
+              '<div class="m-chips">' +
+                '<span class="m-chip">⏱ ' + item.estimasi + '</span>' +
+                '<span class="m-chip">↺ ' + item.revisi + '</span>' +
+              '</div>' +
+              '<div class="m-benefit">' +
+                '<p class="m-benefit-title">Yang kamu dapat</p>' +
+                '<ul>' + benefitHtml + '</ul>' +
+              '</div>' +
+              '<button type="button" class="m-order-btn" data-m-order="' + idx + '">Pesan jasa ini</button>' +
+            '</div>';
+
+          card.querySelector(".m-card-head").addEventListener("click", function () {
+            var willOpen = !card.classList.contains("is-open");
+            mList.querySelectorAll(".m-card").forEach(function (c) { c.classList.remove("is-open"); });
+            card.classList.toggle("is-open", willOpen);
+          });
+
+          card.querySelector("[data-m-order]").addEventListener("click", function () {
+            mSelectedItem = item;
+            document.getElementById("mOrderTitle").textContent = "Pesan " + item.nama;
+            document.getElementById("mOrderMeta").textContent = shop + " · " + item.harga + " · " + item.estimasi;
+            var lower = item.nama.toLowerCase();
+            document.getElementById("mExtraGhost").classList.toggle("is-show", shop === "kazutype" && lower.indexOf("ghost") !== -1);
+            document.getElementById("mExtraPidato").classList.toggle("is-show", shop === "kazutype" && lower.indexOf("pidato") !== -1);
+            mCatalogView.classList.add("is-hide");
+            mOrderView.classList.add("is-show");
+            mobileApp.scrollTop = 0;
+          });
+
+          mList.appendChild(card);
+        });
+      }
+
       function clearGateInline() {
         panelSyaam.style.transform = "";
         panelSyaam.style.opacity = "";
@@ -678,23 +966,26 @@
 
       function openWorkspace(shop) {
         activeShop = shop;
+        if (isMobile()) {
+          renderMobile(shop);
+          gate.classList.add("is-hidden");
+          mobileApp.classList.add("is-active");
+          mobileApp.scrollTop = 0;
+          return;
+        }
         inOrderPane = false;
         track.classList.remove("is-order");
-
         var cfg = CATALOGS[shop];
         railBrand.textContent = cfg.label;
         railHint.innerHTML = cfg.hint;
         catalogTitle.textContent = cfg.title;
-
         clearGateInline();
         workspace.style.transform = "";
         workspace.style.opacity = "";
         workspace.className = "workspace " + (shop === "syaamcommis" ? "theme-syaam from-left" : "theme-kazu");
         renderCards(shop);
-
         gate.classList.remove("open-kazu", "open-syaam");
         gate.classList.add(shop === "kazutype" ? "open-kazu" : "open-syaam");
-
         window.setTimeout(function () {
           gate.classList.add("is-hidden");
           workspace.classList.add("is-active");
@@ -708,11 +999,10 @@
         workspace.classList.remove("is-dragging", "is-active");
         workspace.style.transform = "";
         workspace.style.opacity = "";
+        mobileApp.classList.remove("is-active");
         clearGateInline();
         gate.classList.remove("is-hidden");
-        window.setTimeout(function () {
-          gate.classList.remove("open-kazu", "open-syaam");
-        }, 40);
+        window.setTimeout(function () { gate.classList.remove("open-kazu", "open-syaam"); }, 40);
       }
 
       function openOrder(shop, item) {
@@ -728,77 +1018,54 @@
 
       var gateDrag = { active: false, startX: 0, dx: 0 };
       function gateThreshold() { return Math.min(200, Math.max(90, window.innerWidth * 0.16)); }
-
       gate.addEventListener("pointerdown", function (e) {
-        if (gate.classList.contains("is-hidden") || e.target.closest("button, a, input, textarea")) return;
-        gateDrag.active = true;
-        gateDrag.startX = e.clientX;
-        gateDrag.dx = 0;
+        if (isMobile() || gate.classList.contains("is-hidden") || e.target.closest("button, a, input, textarea")) return;
+        gateDrag.active = true; gateDrag.startX = e.clientX; gateDrag.dx = 0;
         panelSyaam.classList.remove("is-hover", "is-hover-dim");
         panelKazu.classList.remove("is-hover", "is-hover-dim");
         if (gate.setPointerCapture) gate.setPointerCapture(e.pointerId);
         gate.classList.add("is-dragging");
       });
-
       gate.addEventListener("pointermove", function (e) {
         if (!gateDrag.active) return;
         var dx = e.clientX - gateDrag.startX;
         var maxPull = window.innerWidth * 0.45;
         var clamped = Math.max(-maxPull, Math.min(maxPull, dx));
         gateDrag.dx = dx;
-
         panelSyaam.style.transform = "translateX(" + clamped + "px)";
         panelKazu.style.transform = "translateX(" + clamped + "px)";
-
         var ratio = Math.min(1, Math.abs(clamped) / maxPull);
         if (dx > 12) {
-          setPickingState(1);
-          panelSyaam.style.opacity = "1";
-          panelKazu.style.opacity = String(1 - ratio * 0.55);
+          setPickingState(1); panelSyaam.style.opacity = "1"; panelKazu.style.opacity = String(1 - ratio * 0.55);
           dragBadge.textContent = "Lepas untuk buka syaamcommis";
         } else if (dx < -12) {
-          setPickingState(-1);
-          panelKazu.style.opacity = "1";
-          panelSyaam.style.opacity = String(1 - ratio * 0.55);
+          setPickingState(-1); panelKazu.style.opacity = "1"; panelSyaam.style.opacity = String(1 - ratio * 0.55);
           dragBadge.textContent = "Lepas untuk buka kazutype";
         } else {
-          setPickingState(0);
-          panelSyaam.style.opacity = "1";
-          panelKazu.style.opacity = "1";
+          setPickingState(0); panelSyaam.style.opacity = "1"; panelKazu.style.opacity = "1";
         }
         dragBadge.classList.toggle("is-show", Math.abs(dx) >= gateThreshold());
       });
-
       function endGateDrag() {
         if (!gateDrag.active) return;
-        var dx = gateDrag.dx;
-        var t = gateThreshold();
-        gateDrag.active = false;
-        gate.classList.remove("is-dragging");
-        dragBadge.classList.remove("is-show");
-
+        var dx = gateDrag.dx, t = gateThreshold();
+        gateDrag.active = false; gate.classList.remove("is-dragging"); dragBadge.classList.remove("is-show");
         if (dx >= t) openWorkspace("syaamcommis");
         else if (dx <= -t) openWorkspace("kazutype");
         else clearGateInline();
       }
-
       gate.addEventListener("pointerup", endGateDrag);
       gate.addEventListener("pointercancel", endGateDrag);
 
       var drag = { active: false, startX: 0, pull: 0 };
       function threshold() { return Math.min(260, Math.max(110, window.innerWidth * 0.22)); }
-
       rail.addEventListener("pointerdown", function (e) {
         if (!workspace.classList.contains("is-active")) return;
-        drag.active = true;
-        drag.startX = e.clientX;
-        drag.pull = 0;
+        drag.active = true; drag.startX = e.clientX; drag.pull = 0;
         if (rail.setPointerCapture) rail.setPointerCapture(e.pointerId);
-        rail.classList.add("is-dragging");
-        workspace.classList.add("is-dragging");
+        rail.classList.add("is-dragging"); workspace.classList.add("is-dragging");
         dragBadge.textContent = "Lepas untuk kembali ke awal";
       });
-
       rail.addEventListener("pointermove", function (e) {
         if (!drag.active) return;
         var dir = CATALOGS[activeShop].dragDir;
@@ -809,16 +1076,11 @@
         workspace.style.opacity = String(Math.max(0.45, 1 - clamped / (window.innerWidth * 1.1)));
         dragBadge.classList.toggle("is-show", pull >= threshold());
       });
-
       function endDrag() {
         if (!drag.active) return;
         var dir = CATALOGS[activeShop].dragDir;
         var shouldBack = drag.pull >= threshold();
-        drag.active = false;
-        rail.classList.remove("is-dragging");
-        workspace.classList.remove("is-dragging");
-        dragBadge.classList.remove("is-show");
-
+        drag.active = false; rail.classList.remove("is-dragging"); workspace.classList.remove("is-dragging"); dragBadge.classList.remove("is-show");
         if (shouldBack) {
           workspace.style.transform = "translateX(" + (dir * 100) + "%)";
           workspace.style.opacity = "0";
@@ -828,56 +1090,19 @@
           workspace.style.opacity = "1";
         }
       }
-
       rail.addEventListener("pointerup", endDrag);
       rail.addEventListener("pointercancel", endDrag);
 
-      function buildMessage() {
-        var nama = document.getElementById("inpNama").value.trim() || "-";
-        var ghost = document.getElementById("inpGhost").value.trim();
-        var pidato = document.getElementById("inpPidato").value.trim();
-        var catatan = document.getElementById("inpCatatan").value.trim() || "-";
+      function buildMessage(shop, item, nama, ghost, pidato, catatan) {
         var lines = [
-          "Halo " + activeShop + ", saya mau pesan:",
-          "- Layanan: " + (selectedItem ? selectedItem.nama + " (" + selectedItem.harga + ")" : "-"),
-          "- Nama: " + nama
+          "Halo " + shop + ", saya mau pesan:",
+          "- Layanan: " + (item ? item.nama + " (" + item.harga + ")" : "-"),
+          "- Nama: " + (nama || "-")
         ];
         if (ghost) lines.push("- Topik/Gaya: " + ghost);
         if (pidato) lines.push("- Acara/Durasi: " + pidato);
-        lines.push("- Catatan: " + catatan);
+        lines.push("- Catatan: " + (catatan || "-"));
         return lines.join("\n");
       }
 
-      document.querySelectorAll("[data-open]").forEach(function (btn) {
-        btn.addEventListener("click", function () { openWorkspace(btn.getAttribute("data-open")); });
-      });
-      document.getElementById("btnBackGate").addEventListener("click", backToGate);
-      document.getElementById("btnBackCatalog").addEventListener("click", function () {
-        inOrderPane = false;
-        track.classList.remove("is-order");
-      });
-      document.getElementById("btnCopyMsg").addEventListener("click", function () {
-        var msg = buildMessage();
-        if (navigator.clipboard) navigator.clipboard.writeText(msg);
-        alert("Pesan disalin:\n\n" + msg);
-      });
-      document.getElementById("orderForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(buildMessage());
-        window.open(url, "_blank", "noopener");
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          if (inOrderPane) { inOrderPane = false; track.classList.remove("is-order"); }
-          else if (workspace.classList.contains("is-active")) backToGate();
-        }
-        if (!workspace.classList.contains("is-active")) {
-          if (e.key === "1") openWorkspace("syaamcommis");
-          if (e.key === "2") openWorkspace("kazutype");
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+      document.querySelectorAll("[data-open
