@@ -33,7 +33,7 @@
       font-family: var(--sans); overflow: hidden; background: var(--kazu-bg);
     }
 
-    .stage { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .stage { position: relative; width: 100%; height: 100%; overflow: hidden; z-index: 2; }
 
     /* ============ 1. GERBANG (DESKTOP & HP) ============ */
     .gate {
@@ -529,6 +529,19 @@
       .m-order-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; margin-top: 4px; }
       .m-order-actions button { padding: 12px; border-radius: 12px; font-size: 13.5px; }
     }
+
+    @media (min-width: 821px) {
+      .mobile-app {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
+      .stage,
+      .gate,
+      .workspace {
+        pointer-events: auto;
+      }
+    }
   </style>
 </head>
 <body>
@@ -929,180 +942,4 @@
               '</div>' +
               '<div class="m-benefit">' +
                 '<p class="m-benefit-title">Yang kamu dapat</p>' +
-                '<ul>' + benefitHtml + '</ul>' +
-              '</div>' +
-              '<button type="button" class="m-order-btn" data-m-order="' + idx + '">Pesan jasa ini</button>' +
-            '</div>';
-
-          card.querySelector(".m-card-head").addEventListener("click", function () {
-            var willOpen = !card.classList.contains("is-open");
-            mList.querySelectorAll(".m-card").forEach(function (c) { c.classList.remove("is-open"); });
-            card.classList.toggle("is-open", willOpen);
-          });
-
-          card.querySelector("[data-m-order]").addEventListener("click", function () {
-            mSelectedItem = item;
-            document.getElementById("mOrderTitle").textContent = "Pesan " + item.nama;
-            document.getElementById("mOrderMeta").textContent = shop + " · " + item.harga + " · " + item.estimasi;
-            var lower = item.nama.toLowerCase();
-            document.getElementById("mExtraGhost").classList.toggle("is-show", shop === "kazutype" && lower.indexOf("ghost") !== -1);
-            document.getElementById("mExtraPidato").classList.toggle("is-show", shop === "kazutype" && lower.indexOf("pidato") !== -1);
-            mCatalogView.classList.add("is-hide");
-            mOrderView.classList.add("is-show");
-            mobileApp.scrollTop = 0;
-          });
-
-          mList.appendChild(card);
-        });
-      }
-
-      function clearGateInline() {
-        panelSyaam.style.transform = "";
-        panelSyaam.style.opacity = "";
-        panelKazu.style.transform = "";
-        panelKazu.style.opacity = "";
-        setPickingState(0);
-      }
-
-      function openWorkspace(shop) {
-        activeShop = shop;
-        if (isMobile()) {
-          renderMobile(shop);
-          gate.classList.add("is-hidden");
-          mobileApp.classList.add("is-active");
-          mobileApp.scrollTop = 0;
-          return;
-        }
-        inOrderPane = false;
-        track.classList.remove("is-order");
-        var cfg = CATALOGS[shop];
-        railBrand.textContent = cfg.label;
-        railHint.innerHTML = cfg.hint;
-        catalogTitle.textContent = cfg.title;
-        clearGateInline();
-        workspace.style.transform = "";
-        workspace.style.opacity = "";
-        workspace.className = "workspace " + (shop === "syaamcommis" ? "theme-syaam from-left" : "theme-kazu");
-        renderCards(shop);
-        gate.classList.remove("open-kazu", "open-syaam");
-        gate.classList.add(shop === "kazutype" ? "open-kazu" : "open-syaam");
-        window.setTimeout(function () {
-          gate.classList.add("is-hidden");
-          workspace.classList.add("is-active");
-        }, 120);
-      }
-
-      function backToGate() {
-        inOrderPane = false;
-        track.classList.remove("is-order");
-        dragBadge.classList.remove("is-show");
-        workspace.classList.remove("is-dragging", "is-active");
-        workspace.style.transform = "";
-        workspace.style.opacity = "";
-        mobileApp.classList.remove("is-active");
-        clearGateInline();
-        gate.classList.remove("is-hidden");
-        window.setTimeout(function () { gate.classList.remove("open-kazu", "open-syaam"); }, 40);
-      }
-
-      function openOrder(shop, item) {
-        selectedItem = item;
-        inOrderPane = true;
-        document.getElementById("orderTitle").textContent = "Pesan " + item.nama;
-        document.getElementById("orderMeta").textContent = shop + " · " + item.harga + " · " + item.estimasi;
-        var lower = item.nama.toLowerCase();
-        document.getElementById("extraGhost").classList.toggle("is-show", shop === "kazutype" && lower.indexOf("ghost") !== -1);
-        document.getElementById("extraPidato").classList.toggle("is-show", shop === "kazutype" && lower.indexOf("pidato") !== -1);
-        track.classList.add("is-order");
-      }
-
-      var gateDrag = { active: false, startX: 0, dx: 0 };
-      function gateThreshold() { return Math.min(200, Math.max(90, window.innerWidth * 0.16)); }
-      gate.addEventListener("pointerdown", function (e) {
-        if (isMobile() || gate.classList.contains("is-hidden") || e.target.closest("button, a, input, textarea")) return;
-        gateDrag.active = true; gateDrag.startX = e.clientX; gateDrag.dx = 0;
-        panelSyaam.classList.remove("is-hover", "is-hover-dim");
-        panelKazu.classList.remove("is-hover", "is-hover-dim");
-        if (gate.setPointerCapture) gate.setPointerCapture(e.pointerId);
-        gate.classList.add("is-dragging");
-      });
-      gate.addEventListener("pointermove", function (e) {
-        if (!gateDrag.active) return;
-        var dx = e.clientX - gateDrag.startX;
-        var maxPull = window.innerWidth * 0.45;
-        var clamped = Math.max(-maxPull, Math.min(maxPull, dx));
-        gateDrag.dx = dx;
-        panelSyaam.style.transform = "translateX(" + clamped + "px)";
-        panelKazu.style.transform = "translateX(" + clamped + "px)";
-        var ratio = Math.min(1, Math.abs(clamped) / maxPull);
-        if (dx > 12) {
-          setPickingState(1); panelSyaam.style.opacity = "1"; panelKazu.style.opacity = String(1 - ratio * 0.55);
-          dragBadge.textContent = "Lepas untuk buka syaamcommis";
-        } else if (dx < -12) {
-          setPickingState(-1); panelKazu.style.opacity = "1"; panelSyaam.style.opacity = String(1 - ratio * 0.55);
-          dragBadge.textContent = "Lepas untuk buka kazutype";
-        } else {
-          setPickingState(0); panelSyaam.style.opacity = "1"; panelKazu.style.opacity = "1";
-        }
-        dragBadge.classList.toggle("is-show", Math.abs(dx) >= gateThreshold());
-      });
-      function endGateDrag() {
-        if (!gateDrag.active) return;
-        var dx = gateDrag.dx, t = gateThreshold();
-        gateDrag.active = false; gate.classList.remove("is-dragging"); dragBadge.classList.remove("is-show");
-        if (dx >= t) openWorkspace("syaamcommis");
-        else if (dx <= -t) openWorkspace("kazutype");
-        else clearGateInline();
-      }
-      gate.addEventListener("pointerup", endGateDrag);
-      gate.addEventListener("pointercancel", endGateDrag);
-
-      var drag = { active: false, startX: 0, pull: 0 };
-      function threshold() { return Math.min(260, Math.max(110, window.innerWidth * 0.22)); }
-      rail.addEventListener("pointerdown", function (e) {
-        if (!workspace.classList.contains("is-active")) return;
-        drag.active = true; drag.startX = e.clientX; drag.pull = 0;
-        if (rail.setPointerCapture) rail.setPointerCapture(e.pointerId);
-        rail.classList.add("is-dragging"); workspace.classList.add("is-dragging");
-        dragBadge.textContent = "Lepas untuk kembali ke awal";
-      });
-      rail.addEventListener("pointermove", function (e) {
-        if (!drag.active) return;
-        var dir = CATALOGS[activeShop].dragDir;
-        var pull = Math.max(0, (e.clientX - drag.startX) * dir);
-        var clamped = Math.min(pull, window.innerWidth * 0.65);
-        drag.pull = pull;
-        workspace.style.transform = "translateX(" + (clamped * dir) + "px)";
-        workspace.style.opacity = String(Math.max(0.45, 1 - clamped / (window.innerWidth * 1.1)));
-        dragBadge.classList.toggle("is-show", pull >= threshold());
-      });
-      function endDrag() {
-        if (!drag.active) return;
-        var dir = CATALOGS[activeShop].dragDir;
-        var shouldBack = drag.pull >= threshold();
-        drag.active = false; rail.classList.remove("is-dragging"); workspace.classList.remove("is-dragging"); dragBadge.classList.remove("is-show");
-        if (shouldBack) {
-          workspace.style.transform = "translateX(" + (dir * 100) + "%)";
-          workspace.style.opacity = "0";
-          window.setTimeout(backToGate, 220);
-        } else {
-          workspace.style.transform = "translateX(0px)";
-          workspace.style.opacity = "1";
-        }
-      }
-      rail.addEventListener("pointerup", endDrag);
-      rail.addEventListener("pointercancel", endDrag);
-
-      function buildMessage(shop, item, nama, ghost, pidato, catatan) {
-        var lines = [
-          "Halo " + shop + ", saya mau pesan:",
-          "- Layanan: " + (item ? item.nama + " (" + item.harga + ")" : "-"),
-          "- Nama: " + (nama || "-")
-        ];
-        if (ghost) lines.push("- Topik/Gaya: " + ghost);
-        if (pidato) lines.push("- Acara/Durasi: " + pidato);
-        lines.push("- Catatan: " + (catatan || "-"));
-        return lines.join("\n");
-      }
-
-      document.querySelectorAll("[data-open
+                '<ul>' + benefitHtml +
